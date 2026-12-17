@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homework 2 | New Patient Registration</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="banner">
+  <div class="brand"><span class="logo" aria-hidden="true">+</span><div><strong>BrightCare Clinic</strong><small>New Patient Registration</small></div></div>
+  <span id="today"></span>
+</header>
+<main>
+  <div class="intro"><p class="eyebrow">WELCOME</p><h1>Create your patient account</h1><p>Complete the form, then choose <strong>Review</strong> to check your information before submitting. Required fields are marked <span aria-hidden="true">*</span>.</p></div>
+  <div class="layout">
+    <form id="registration" novalidate>
+      <section class="panel"><h2><span>01</span> Personal information</h2>
+        <div class="fields thirds">
+          <label>First name <b>*</b><input id="firstName" name="firstName" type="text" maxlength="30" required pattern="[A-Za-z'\-]{1,30}" title="Use 1–30 letters, apostrophes, or hyphens only." autocomplete="given-name"><small class="error" id="firstNameError"></small></label>
+          <label>Middle initial<input id="middleInitial" name="middleInitial" type="text" maxlength="1" pattern="[A-Za-z]?" title="Optional: a single letter only." autocomplete="additional-name"><small class="error" id="middleInitialError"></small></label>
+          <label>Last name <b>*</b><input id="lastName" name="lastName" type="text" maxlength="30" required pattern="[A-Za-z'\-2-5]{1,30}" title="Use 1–30 letters, apostrophes, hyphens, or digits 2–5." autocomplete="family-name"><small class="error" id="lastNameError"></small></label>
+        </div>
+        <fieldset><legend>Date of birth <b>*</b> (MM / DD / YYYY)</legend><div class="fields thirds date-fields">
+          <label>Month<input id="birthMonth" inputmode="numeric" maxlength="2" required pattern="0?[1-9]|1[0-2]" title="Enter a month from 1 to 12." placeholder="MM"></label>
+          <label>Day<input id="birthDay" inputmode="numeric" maxlength="2" required pattern="0?[1-9]|[12][0-9]|3[01]" title="Enter a day from 1 to 31." placeholder="DD"></label>
+          <label>Year<input id="birthYear" inputmode="numeric" maxlength="4" required pattern="[0-9]{4}" title="Enter a four-digit birth year, no future dates or ages over 120." placeholder="YYYY"></label>
+        </div><small class="error" id="birthDateError"></small></fieldset>
+        <div class="fields"><label>Private patient ID (6 digits) <b>*</b><input type="password" id="patientId" name="patientId" minlength="6" maxlength="6" pattern="[0-9]{6}" required inputmode="numeric" autocomplete="off" title="Create a 6-digit private ID. It is obscured as you type."><small class="hint">For this classroom demonstration, do not use a real SSN or private identifier.</small><small class="error" id="patientIdError"></small></label></div>
+      </section>
+      <section class="panel"><h2><span>02</span> Contact information</h2><div class="fields halves">
+        <label>Email address <b>*</b><input type="email" id="email" name="email" required maxlength="100" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Enter an email like name@example.com." autocomplete="email"><small class="error" id="emailError"></small></label>
+        <label>Phone number <b>*</b><input type="tel" id="phone" name="phone" required pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="713-555-1234" title="Enter the number as 000-000-0000." autocomplete="tel"><small class="error" id="phoneError"></small></label>
+      </div></section>
+      <section class="panel"><h2><span>03</span> Address</h2><div class="fields halves">
+        <label>Address line 1 <b>*</b><input id="address1" required minlength="2" maxlength="30" title="Enter a street address between 2 and 30 characters." autocomplete="address-line1"><small class="error" id="address1Error"></small></label>
+        <label>Address line 2<input id="address2" minlength="2" maxlength="30" title="Optional: apartment or suite, 2–30 characters." autocomplete="address-line2"><small class="error" id="address2Error"></small></label>
+        <label>City <b>*</b><input id="city" required minlength="2" maxlength="30" title="Enter a city between 2 and 30 characters." autocomplete="address-level2"><small class="error" id="cityError"></small></label>
+        <label>State <b>*</b><select id="state" required title="Select your state or territory." autocomplete="address-level1"><option value="">Choose a state</option></select><small class="error" id="stateError"></small></label>
+        <label>ZIP code <b>*</b><input id="zip" required maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" title="Enter 5 digits or ZIP+4 (12345-6789)." autocomplete="postal-code"><small class="hint">ZIP+4 will be shortened to the first five digits.</small><small class="error" id="zipError"></small></label>
+      </div></section>
+      <section class="panel"><h2><span>04</span> Health questionnaire</h2>
+        <fieldset><legend>Which conditions have you had? (select all that apply)</legend><div class="choices" id="conditions">
+          <label><input type="checkbox" value="Chicken pox"> Chicken pox</label><label><input type="checkbox" value="Measles"> Measles</label><label><input type="checkbox" value="Mumps"> Mumps</label><label><input type="checkbox" value="COVID-19"> COVID-19</label><label><input type="checkbox" value="Asthma"> Asthma</label><label><input type="checkbox" value="Diabetes"> Diabetes</label>
+        </div></fieldset>
+        <fieldset><legend>Vaccination status <b>*</b></legend><div class="choices" id="vaccination"><label><input type="radio" name="vaccination" value="Yes" required> Yes</label><label><input type="radio" name="vaccination" value="No"> No</label><label><input type="radio" name="vaccination" value="Not sure"> Not sure</label></div><small class="error" id="vaccinationError"></small></fieldset>
+        <label class="slider-label" for="pain">Current pain level: <output id="painValue" for="pain">0 — None</output></label><input type="range" id="pain" min="0" max="10" step="1" value="0" title="Slide to choose a pain level between 0 and 10.">
+        <label>Additional comments (optional)<textarea id="comments" rows="3" maxlength="500" title="Optional details, up to 500 characters; avoid quotation marks." placeholder="Anything you would like us to know..."></textarea><small class="error" id="commentsError"></small></label>
+      </section>
+      <section class="panel"><h2><span>05</span> Account setup</h2><div class="fields">
+        <label>Desired user ID <b>*</b><input id="username" required minlength="5" maxlength="30" pattern="[A-Za-z][A-Za-z0-9_-]{4,29}" title="5–30 characters; start with a letter, then letters, numbers, underscores or hyphens, without spaces." autocomplete="username"><small class="hint">Converted to lowercase automatically.</small><small class="error" id="usernameError"></small></label>
+        <div class="fields halves"><label>Password <b>*</b><input id="password" type="password" required minlength="8" maxlength="30" title="8–30 characters with upper and lower case, a number, and a special character; no quotes." autocomplete="new-password"><small class="error" id="passwordError"></small></label>
+        <label>Confirm password <b>*</b><input id="confirmPassword" type="password" required minlength="8" maxlength="30" title="Repeat the same password." autocomplete="new-password"><small class="error" id="confirmPasswordError"></small></label></div>
+      </div></section>
+      <div class="actions"><button type="button" id="reviewButton" class="primary">Review information</button><button type="submit" id="submitButton">Submit</button><button type="reset" id="resetButton" class="ghost">Start over</button></div>
+      <p id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="panel review" id="reviewPanel" aria-live="polite"><p class="eyebrow">YOUR INFORMATION</p><h2>Review before submitting</h2><p>Fill out the form and select <strong>Review information</strong> to see your answers and field-specific errors here.</p></aside>
+  </div>
+</main><footer>BrightCare Clinic • MIS3371 Homework 2 • Classroom demonstration only</footer>
+</body>
+</html>
